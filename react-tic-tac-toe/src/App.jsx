@@ -13,22 +13,28 @@ export default function Board() {
   const [xIsNext, setXIsNext] = useState(true);
 
   function handleClick(i) {
-    if (squares[i]) {
-      return;
-    }
-
-    const nextSquares = squares.slice();
-
-    if (xIsNext) {
-      nextSquares[i] = 'X';
-    } else {
-      nextSquares[i] = 'O';
-    }
-
-    setSquares(nextSquares);
-    setXIsNext(!xIsNext);
+  if (squares[i] || calculateWinner(squares)) {
+    return;
   }
-const status = 'Next player: ' + (xIsNext ? 'X' : 'O');
+
+  const nextSquares = squares.slice();
+
+  if (xIsNext) {
+    nextSquares[i] = 'X';
+  } else {
+    nextSquares[i] = 'O';
+  }
+
+  setSquares(nextSquares);
+  setXIsNext(!xIsNext);
+}
+  const winner = calculateWinner(squares);
+  let status;
+   if (winner) {
+  status = 'Winner: ' + winner;
+  } else {
+  status = 'Next player: ' + (xIsNext ? 'X' : 'O');
+  } 
   return (
   <>
     <div className="status">{status}</div>

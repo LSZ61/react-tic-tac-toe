@@ -7,7 +7,7 @@ function Square({ value, onSquareClick }) {
 }
 
 function Board({ xIsNext, squares, onPlay }) {
-  function handleClick(i) {
+   function handleClick(i) {
     if (calculateWinner(squares) || squares[i]) {
       return;
     }
@@ -23,8 +23,8 @@ function Board({ xIsNext, squares, onPlay }) {
     onPlay(nextSquares);
   }
 
-  const winner = calculateWinner(squares);
-  let status;
+   const winner = calculateWinner(squares);
+   let status;
 
   if (winner) {
     status = 'Winner: ' + winner;
